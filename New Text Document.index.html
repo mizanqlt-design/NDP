@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>النظام الداخلي للموارد البشرية - هيئة الصحة والتعليم الطبي</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-blue: #00568d;
+            --accent-blue: #00a9e0;
+            --accent-green: #8cc63f;
+            --bg-light: #f7f9fc;
+            --card-bg: #ffffff;
+            --text-dark: #2c3e50;
+            --text-light: #5f6f81;
+            --border-color: #e9ecef;
+            --shadow-color: rgba(60, 64, 67, 0.1);
+            --shadow-hover-color: rgba(60, 64, 67, 0.2);
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            margin: 0;
+            padding: 25px;
+            line-height: 1.7;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 30px;
+            padding: 20px;
+            background-color: var(--card-bg);
+            border-radius: 16px;
+            box-shadow: 0 4px 15px var(--shadow-color);
+        }
+
+        .logo {
+            width: 80px;
+            height: auto;
+            flex-shrink: 0;
+        }
+
+        .header-text h1 {
+            margin: 0;
+            font-size: 2.1em;
+            font-weight: 700;
+            color: var(--primary-blue);
+        }
+
+        .header-text p {
+            margin: 5px 0 0;
+            font-size: 1.2em;
+            color: var(--text-light);
+        }
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px var(--shadow-hover-color);
+        }
+
+        details { width: 100%; }
+
+        summary {
+            padding: 20px 25px;
+            cursor: pointer;
+            outline: none;
+            list-style: none;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        summary::-webkit-details-marker { display: none; }
+
+        .summary-content {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .summary-icon {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background-color: var(--bg-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .summary-icon svg {
+            width: 24px;
+            height: 24px;
+            fill: var(--primary-blue);
+        }
+
+        .summary-text h3 {
+            margin: 0;
+            font-size: 1.25em;
+            font-weight: 700;
+            color: var(--primary-blue);
+        }
+        
+        .summary-text p {
+            margin: 3px 0 0;
+            font-size: 0.95em;
+            color: var(--text-light);
+        }
+        
+        .chevron-icon {
+            width: 24px;
+            height: 24px;
+            fill: var(--accent-blue);
+            transition: transform 0.3s ease-out;
+            flex-shrink: 0;
+        }
+
+        details[open] .chevron-icon { transform: rotate(90deg); }
+
+        .details-content {
+            padding: 0 25px 25px 25px;
+            background-color: var(--card-bg);
+            border-top: 1px solid var(--border-color);
+            animation: fadeIn 0.4s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .details-content ul {
+            padding: 0;
+            margin: 15px 0 0;
+            list-style-type: none;
+        }
+
+        .details-content li {
+            padding: 12px 15px;
+            margin-bottom: 8px;
+            border-radius: 8px;
+            background-color: var(--bg-light);
+            border-right: 4px solid var(--accent-green);
+        }
+        
+        .details-content li strong {
+            display: block;
+            font-weight: 500;
+            color: var(--text-dark);
+        }
+        
+        .footer {
+            text-align: center;
+            padding: 30px 20px;
+            font-size: 0.9em;
+            color: var(--text-light);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header class="header">
+            <img src="https://i.ibb.co/6yVwL3m/logo.png" class="logo" alt="شعار هيئة الصحة والتعليم الطبي">
+            <div class="header-text">
+                <h1>النظام الداخلي للموارد البشرية</h1>
+                <p>هيئة الصحة والتعليم الطبي - 2025</p>
+            </div>
+        </header>
+
+        <main class="content">
+            <section class="dashboard-grid">
+
+                <!-- الباب الأول -->
+                <details class="card">
+                    <summary>
+                        <div class="summary-content">
+                            <div class="summary-icon"><svg viewBox="0 0 24 24"><path d="M19 2H5C3.9 2 3 2.9 3 4V20C3 21.1 3.9 22 5 22H19C20.1 22 21 21.1 21 20V4C21 2.9 20.1 2 19 2ZM17 18H7V16H17V18ZM17 14H7V12H17V14ZM17 10H7V8H17V10Z"/></svg></div>
+                            <div class="summary-text">
+                                <h3>الباب الأول: المقدمة والأحكام</h3>
+                                <p>الرؤية، الأهداف، والتعاريف الأساسية</p>
+                            </div>
+                        </div>
+                        <svg class="chevron-icon" viewBox="0 0 24 24"><path d="M8.59 16.59L13.17 12L8.59 7.41L10 6L16 12L10 18L8.59 16.59Z"/></svg>
+                    </summary>
+                    <div class="details-content">
+                        <ul>
+                            <li><strong>الفصل الأول: رؤية ورسالة وأهداف إدارة الموارد البشرية</strong> - يحدد التوجه الاستراتيجي والرؤية المستقبلية لإدارة الموارد البشرية في الهيئة.</li>
+                            <li><strong>الفصل الثاني: التعريفات والأحكام</strong> - يشرح المصطلحات الأساسية (مثل الموظف، العمل الجزئي، المؤسسة) لضمان فهم موحد لجميع سياسات الدليل.</li>
+                        </ul>
+                    </div>
+                </details>
+    
+                <!-- الباب الثاني -->
+                <details class="card">
+                    <summary>
+                        <div class="summary-content">
+                            <div class="summary-icon"><svg viewBox="0 0 24 24"><path d="M16 11C17.66 11 19 9.66 19 8S17.66 5 16 5C14.34 5 13 6.34 13 8S14.34 11 16 11ZM8 11C9.66 11 11 9.66 11 8S9.66 5 8 5C6.34 5 5 6.34 5 8S6.34 11 8 11ZM8 13C5.67 13 1 14.17 1 16.5V19H15V16.5C15 14.17 10.33 13 8 13ZM16 13C15.71 13 15.38 13.02 15.03 13.05C16.19 13.89 17 15.02 17 16.5V19H23V16.5C23 14.17 18.33 13 16 13Z"/></svg></div>
+                            <div class="summary-text">
+                                <h3>الباب الثاني: تخطيط القوى العاملة</h3>
+                                <p>التوظيف، الوصف الوظيفي، والهيكل التنظيمي</p>
+                            </div>
+                        </div>
+                        <svg class="chevron-icon" viewBox="0 0 24 24"><path d="M8.59 16.59L13.17 12L8.59 7.41L10 6L16 12L10 18L8.59 16.59Z"/></svg>
+                    </summary>
+                    <div class="details-content">
+                        <ul>
+                            <li><strong>الفصل الأول: تخطيط الموارد البشرية والهيكل التنظيمي</strong> - يضع السياسات المتعلقة بتصميم الهيكل الوظيفي وتخطيط الاحتياجات المستقبلية من الموظفين.</li>
+                            <li><strong>الفصل الثاني: سياسة وإجراءات بطاقات الوصف الوظيفي</strong> - يحدد المهام والمسؤوليات والمؤهلات المطلوبة لكل وظيفة لضمان الوضوح في الأدوار.</li>
+                            <li><strong>الفصل الثالث: تحليل احتياجات التوظيف</strong> - يحدد الشواغر الوظيفية بناءً على خطط العمل والميزانيات المعتمدة.</li>
+                            <li><strong>الفصل الرابع: سياسة وإجراءات التوظيف والتعيين</strong> - ينظم عمليات استقطاب واختيار وتعيين الكفاءات المناسبة لشغل الوظائف الشاغرة.</li>
+                            <li><strong>الفصل الخامس: حفظ ملفات الموظفين (ورقياً وإلكترونياً)</strong> - يحدد آليات إنشاء وحفظ وتحديث ملفات الموظفين مع ضمان سريتها وأمانها.</li>
+                            <li><strong>الفصل السادس: تأهيل الموظف الجديد (Orientation)</strong> - يضع برامج تعريف وتأهيل للموظفين الجدد بهدف دمجهم بسرعة وفعالية في بيئة العمل.</li>
+                            <li><strong>الفصل السابع: النقل والتنسيب</strong> - ينظم إجراءات نقل الموظفين بين الإدارات والأقسام وتنسيبهم في مهام مختلفة حسب حاجة العمل.</li>
+                            <li><strong>الفصل الثامن: العمل عن بعد</strong> - يضع السياسات والضوابط الخاصة بتنظيم العمل من خارج المقر الرسمي للهيئة.</li>
+                            <li><strong>الفصل التاسع: حقوق وواجبات الموظف</strong> - يحدد بوضوح حقوق الموظفين (مثل الأجر، الإجازات) وواجباتهم ومسؤولياتهم تجاه الهيئة.</li>
+                            <li><strong>الفصل العاشر: واجبات المؤسسة</strong> - يوضح التزامات الهيئة تجاه موظفيها لضمان توفير بيئة عمل عادلة وداعمة.</li>
+                            <li><strong>الفصل الحادي عشر: سياسة التواصل والعلاقات الداخلية</strong> - يضع إرشادات لضمان تواصل فعال وعلاقات عمل إيجابية داخل الهيئة.</li>
+                        </ul>
+                    </div>
+                </details>
+    
+                <!-- الباب الثالث -->
+                <details class="card">
+                    <summary>
+                        <div class="summary-content">
+                            <div class="summary-icon"><svg viewBox="0 0 24 24"><path d="M19 3H18V1H16V3H8V1H6V3H5C3.89 3 3 3.89 3 5V19C3 20.11 3.89 21 5 21H19C20.11 21 21 20.11 21 19V5C21 3.89 20.11 3 19 3ZM19 19H5V8H19V19ZM7 10H12V15H7V10Z"/></svg></div>
+                             <div class="summary-text">
+                                <h3>الباب الثالث: الدوام والإجازات</h3>
+                                <p>أوقات العمل، العطلات الرسمية، وأنواع الإجازات</p>
+                            </div>
+                        </div>
+                        <svg class="chevron-icon" viewBox="0 0 24 24"><path d="M8.59 16.59L13.17 12L8.59 7.41L10 6L16 12L10 18L8.59 16.59Z"/></svg>
+                    </summary>
+                    <div class="details-content">
+                        <ul>
+                            <li><strong>الفصل الأول: سياسة الدوام (أيام وساعات العمل الرسمية)</strong> - يحدد أوقات العمل الرسمية، فترات الراحة، وإجراءات الحضور والانصراف والعمل الإضافي.</li>
+                            <li><strong>الفصل الثاني: الإجازات والعطلات</strong> - ينظم أنواع الإجازات المستحقة (السنوية، المرضية، الطارئة، إجازة الوضع) وإجراءات الحصول عليها.</li>
+                            <li><strong>الفصل الثالث: الإيفاد (التكليف بعمل خارج مقر العمل)</strong> - يضع ضوابط تكليف الموظفين بمهام عمل خارج المقر الرسمي، سواء داخل العراق أو خارجه.</li>
+                        </ul>
+                    </div>
+                </details>
+                
+                <!-- الباب الرابع -->
+                <details class="card">
+                    <summary>
+                        <div class="summary-content">
+                            <div class="summary-icon"><svg viewBox="0 0 24 24"><path d="M16 6l2.29 2.29-4.88 4.88-4-4L2 16.59 3.41 18l6-6 4 4 6.3-6.29L22 12V6h-6z"/></svg></div>
+                            <div class="summary-text">
+                                <h3>الباب الرابع: تقييم الأداء والتحفيز</h3>
+                                <p>قياس الأداء، الحوافز، والمكافآت</p>
+                            </div>
+                        </div>
+                        <svg class="chevron-icon" viewBox="0 0 24 24"><path d="M8.59 16.59L13.17 12L8.59 7.41L10 6L16 12L10 18L8.59 16.59Z"/></svg>
+                    </summary>
+                    <div class="details-content">
+                        <ul>
+                            <li><strong>الفصل الأول: تقييم الأداء الوظيفي</strong> - يحدد آليات قياس وتقييم أداء الموظفين بشكل دوري لضمان تحقيق الأهداف وتطوير الأداء.</li>
+                            <li><strong>الفصل الثاني: تقدير وتحفيز الموظفين</strong> - يضع سياسات لتكريم وتحفيز الموظفين المتميزين لرفع الروح المعنوية والإنتاجية.</li>
+                        </ul>
+                    </div>
+                </details>
+                
+                <!-- الباب الخامس -->
+                <details class="card">
+                    <summary>
+                        <div class="summary-content">
+                            <div class="summary-icon"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg></div>
+                            <div class="summary-text">
+                                <h3>الباب الخامس: الإجراءات التأديبية</h3>
+                                <p>المخالفات، العقوبات، والتحقيق الداخلي</p>
+                            </div>
+                        </div>
+                        <svg class="chevron-icon" viewBox="0 0 24 24"><path d="M8.59 16.59L13.17 12L8.59 7.41L10 6L16 12L10 18L8.59 16.59Z"/></svg>
+                    </summary>
+                    <div class="details-content">
+                        <ul>
+                            <li><strong>الفصل الأول: الأحكام العامة</strong> - يضع الإطار العام للمخالفات والسلوكيات غير المقبولة في بيئة العمل.</li>
+                            <li><strong>الفصل الثاني: اللائحة التنظيمية للمخالفات والعقوبات</strong> - يحدد قائمة بالمخالفات والعقوبات التأديبية المتدرجة المقابلة لها.</li>
+                            <li><strong>الفصل الثالث: آلية التحقيق الداخلي</strong> - يشرح إجراءات التحقيق مع الموظفين عند وقوع مخالفة لضمان العدالة.</li>
+                            <li><strong>الفصل الرابع: آليات الاعتراض على الإجراء التأديبي</strong> - يوضح حق الموظف في الاعتراض على القرارات التأديبية الصادرة بحقه.</li>
+                            <li><strong>الفصل الخامس: سياسة التظلم الداخلي</strong> - ينظم آلية تقديم الموظفين للتظلمات والشكاوى المتعلقة بالعمل.</li>
+                        </ul>
+                    </div>
+                </details>
+
+                <!-- الباب السادس -->
+                <details class="card">
+                    <summary>
+                        <div class="summary-content">
+                            <div class="summary-icon"><svg viewBox="0 0 24 24"><path d="M10.5 3L4 9.5V20H20V9.5L13.5 3H10.5M12 5H15V11H9V5H12M7 12H17V18H7V12Z"/></svg></div>
+                             <div class="summary-text">
+                                <h3>الباب السادس: الصحة والسلامة</h3>
+                                <p>بيئة العمل الآمنة وإجراءات إصابات العمل</p>
+                            </div>
+                        </div>
+                        <svg class="chevron-icon" viewBox="0 0 24 24"><path d="M8.59 16.59L13.17 12L8.59 7.41L10 6L16 12L10 18L8.59 16.59Z"/></svg>
+                    </summary>
+                    <div class="details-content">
+                        <ul>
+                            <li><strong>الفصل الأول: صحة وسلامة العاملين</strong> - يحدد الإجراءات الوقائية والفحوصات الطبية لضمان بيئة عمل صحية وآمنة.</li>
+                            <li><strong>الفصل الثاني: إصابات العمل</strong> - يوضح الإجراءات المتبعة عند وقوع إصابات عمل وكيفية الإبلاغ عنها والتعامل معها.</li>
+                        </ul>
+                    </div>
+                </details>
+                
+                <!-- الباب السابع -->
+                <details class="card">
+                    <summary>
+                        <div class="summary-content">
+                            <div class="summary-icon"><svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-3.29-3.29 1.41-1.41L10 14.17l4.88-4.88 1.41 1.41L10 17z"/></svg></div>
+                             <div class="summary-text">
+                                <h3>الباب السابع: الضمان والتأمين</h3>
+                                <p>الضمان الاجتماعي والتأمين الصحي للموظفين</p>
+                            </div>
+                        </div>
+                        <svg class="chevron-icon" viewBox="0 0 24 24"><path d="M8.59 16.59L13.17 12L8.59 7.41L10 6L16 12L10 18L8.59 16.59Z"/></svg>
+                    </summary>
+                    <div class="details-content">
+                        <ul>
+                            <li><strong>الفصل الأول: الضمان الاجتماعي</strong> - يشرح الإجراءات المتعلقة بتسجيل الموظفين في نظام الضمان الاجتماعي وحقوقهم.</li>
+                            <li><strong>الفصل الثاني: التأمين الصحي</strong> - يوضح سياسات ومزايا التغطية الصحية المقدمة للموظفين وعائلاتهم.</li>
+                        </ul>
+                    </div>
+                </details>
+                
+                <!-- الباب الثامن -->
+                <details class="card">
+                    <summary>
+                        <div class="summary-content">
+                            <div class="summary-icon"><svg viewBox="0 0 24 24"><path d="M18 7l-1.41-1.41-6.34 6.34 1.41 1.41L18 7zM3 12c0-2.61 1.67-4.83 4-5.65V4.26C3.55 5.15 1 8.27 1 12s2.55 6.85 6 7.74v-2.09c-2.33-.82-4-3.04-4-5.65zm14.5 0c0-.21-.02-.42-.04-.63l1.47-1.15c.11-.09.15-.24.08-.38l-1.5-2.6c-.07-.13-.23-.19-.37-.12l-1.74.7c-.4-.3-.83-.55-1.3-.74l-.27-1.85c-.03-.15-.17-.26-.33-.26h-3c-.16 0-.3.11-.33.26L11.5 7.1c-.47.19-.9.44-1.3.74l-1.74-.7c-.14-.07-.3-.01-.37.12l-1.5 2.6c-.07.13-.03.29.08.38l1.47 1.15c-.02.21-.04.42-.04.63s.02.42.04.63l-1.47 1.15c-.11.09-.15.24-.08.38l1.5 2.6c.07.13.23.19.37.12l1.74-.7c.4.3.83.55 1.3.74l.27 1.85c.03.15.17.26.33.26h3c.16 0 .3-.11.33-.26l.27-1.85c.47-.19.9-.44 1.3-.74l1.74.7c.14.07.3.01.37-.12l1.5-2.6c.07-.13.03-.29-.08-.38l-1.47-1.15c.02-.21.04-.42.04-.63z"/></svg></div>
+                             <div class="summary-text">
+                                <h3>الباب الثامن: الأخلاق والمظهر</h3>
+                                <p>السلوك المهني، الزي الرسمي، وسرية المعلومات</p>
+                            </div>
+                        </div>
+                        <svg class="chevron-icon" viewBox="0 0 24 24"><path d="M8.59 16.59L13.17 12L8.59 7.41L10 6L16 12L10 18L8.59 16.59Z"/></svg>
+                    </summary>
+                    <div class="details-content">
+                        <ul>
+                            <li><strong>الفصل الأول: ميثاق الأخلاق</strong> - يحدد معايير السلوك المهني والأخلاقي المتوقع من جميع الموظفين.</li>
+                            <li><strong>الفصل الثاني: الزي الرسمي والموحد (اليونيفورم)</strong> - يضع ضوابط المظهر العام والزي الرسمي المعتمد في الهيئة.</li>
+                            <li><strong>الفصل الثالث: المحافظة على أسرار وممتلكات المؤسسة</strong> - يؤكد على واجب الموظف في الحفاظ على سرية المعلومات وممتلكات الهيئة.</li>
+                            <li><strong>الفصل الرابع: تعارض المصالح والمحظورات</strong> - يحدد الحالات التي قد ينشأ عنها تعارض في المصالح والإجراءات الواجب اتباعها.</li>
+                        </ul>
+                    </div>
+                </details>
+
+                <!-- الباب التاسع -->
+                <details class="card">
+                    <summary>
+                        <div class="summary-content">
+                            <div class="summary-icon"><svg viewBox="0 0 24 24"><path d="M10.09 15.59L11.5 17l5-5-5-5-1.41 1.41L12.67 11H3v2h9.67l-2.58 2.59zM19 3H5c-1.11 0-2 .9-2 2v4h2V5h14v14H5v-4H3v4c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2z"/></svg></div>
+                             <div class="summary-text">
+                                <h3>الباب التاسع: نهاية الخدمة</h3>
+                                <p>إجراءات الاستقالة، التقاعد، وإنهاء العقد</p>
+                            </div>
+                        </div>
+                        <svg class="chevron-icon" viewBox="0 0 24 24"><path d="M8.59 16.59L13.17 12L8.59 7.41L10 6L16 12L10 18L8.59 16.59Z"/></svg>
+                    </summary>
+                    <div class="details-content">
+                        <ul>
+                            <li><strong>الفصل الأول: حالات انتهاء الخدمة</strong> - ينظم الإجراءات المتعلقة بانتهاء علاقة العمل، سواء بالاستقالة، إنهاء العقد، التقاعد، أو الوفاة.</li>
+                        </ul>
+                    </div>
+                </details>
+
+                <!-- الباب العاشر -->
+                <details class="card">
+                    <summary>
+                        <div class="summary-content">
+                            <div class="summary-icon"><svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg></div>
+                             <div class="summary-text">
+                                <h3>الباب العاشر: المزايا والبدلات</h3>
+                                <p>بدلات السكن والمواصلات والمزايا الأخرى</p>
+                            </div>
+                        </div>
+                        <svg class="chevron-icon" viewBox="0 0 24 24"><path d="M8.59 16.59L13.17 12L8.59 7.41L10 6L16 12L10 18L8.59 16.59Z"/></svg>
+                    </summary>
+                    <div class="details-content">
+                        <ul>
+                            <li><strong>الفصل الأول: السكن والمواصلات</strong> - يشرح السياسات والإجراءات المتعلقة ببدلات السكن والمواصلات المقدمة للموظفين.</li>
+                        </ul>
+                    </div>
+                </details>
+                
+                <!-- الباب الحادي عشر -->
+                <details class="card">
+                    <summary>
+                        <div class="summary-content">
+                            <div class="summary-icon"><svg viewBox="0 0 24 24"><path d="M20 6H4v2h16V6zm-8-4a8 8 0 100 16 8 8 0 000-16zM12 18c-3.31 0-6-2.69-6-6s2.69-6 6-6 6 2.69 6 6-2.69 6-6 6z"/><path d="M12 10c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"/></svg></div>
+                             <div class="summary-text">
+                                <h3>الباب الحادي عشر: سمات الدخول</h3>
+                                <p>تنظيم تأشيرات الدخول للموظفين الأجانب</p>
+                            </div>
+                        </div>
+                        <svg class="chevron-icon" viewBox="0 0 24 24"><path d="M8.59 16.59L13.17 12L8.59 7.41L10 6L16 12L10 18L8.59 16.59Z"/></svg>
+                    </summary>
+                    <div class="details-content">
+                        <ul>
+                            <li><strong>الفصل الأول: سياسة سمات الدخول (الفيزا)</strong> - ينظم إجراءات استقدام وإصدار تأشيرات الدخول للموظفين الأجانب وعائلاتهم.</li>
+                        </ul>
+                    </div>
+                </details>
+                
+                <!-- الباب الثاني عشر -->
+                <details class="card">
+                    <summary>
+                        <div class="summary-content">
+                            <div class="summary-icon"><svg viewBox="0 0 24 24"><path d="M1 21h12v-2H1v2zm2-4h10v-2H3v2zm-2-4h12v-2H1v2zm0-4h12V7H1v2zm2-4h10V3H3v2zM15 3v18l6-9-6-9z"/></svg></div>
+                             <div class="summary-text">
+                                <h3>الباب الثاني عشر: القضايا القانونية</h3>
+                                <p>التعامل مع الإجراءات والدعاوى القانونية</p>
+                            </div>
+                        </div>
+                        <svg class="chevron-icon" viewBox="0 0 24 24"><path d="M8.59 16.59L13.17 12L8.59 7.41L10 6L16 12L10 18L8.59 16.59Z"/></svg>
+                    </summary>
+                    <div class="details-content">
+                        <ul>
+                            <li><strong>الفصل الأول: القضايا القانونية</strong> - يحدد الإجراءات المتبعة عند مواجهة قضايا قانونية تتعلق بالعمل أو الموظفين.</li>
+                        </ul>
+                    </div>
+                </details>
+
+                <!-- الباب الثالث عشر -->
+                <details class="card">
+                    <summary>
+                        <div class="summary-content">
+                            <div class="summary-icon"><svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg></div>
+                             <div class="summary-text">
+                                <h3>الباب الثالث عشر: البريد الإلكتروني</h3>
+                                <p>سياسات وضوابط الاستخدام المهني</p>
+                            </div>
+                        </div>
+                        <svg class="chevron-icon" viewBox="0 0 24 24"><path d="M8.59 16.59L13.17 12L8.59 7.41L10 6L16 12L10 18L8.59 16.59Z"/></svg>
+                    </summary>
+                    <div class="details-content">
+                        <ul>
+                            <li><strong>سياسة وإجراءات استخدام البريد الإلكتروني</strong> - يضع ضوابط للاستخدام المهني والآمن للبريد الإلكتروني الرسمي.</li>
+                        </ul>
+                    </div>
+                </details>
+
+                <!-- الباب الرابع عشر -->
+                <details class="card">
+                    <summary>
+                        <div class="summary-content">
+                            <div class="summary-icon"><svg viewBox="0 0 24 24"><path d="M5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82zM12 3L1 9l11 6 9-4.91V17h2V9L12 3z"/></svg></div>
+                             <div class="summary-text">
+                                <h3>الباب الرابع عشر: التدريب والتطوير</h3>
+                                <p>برامج تطوير المهارات والقدرات الوظيفية</p>
+                            </div>
+                        </div>
+                        <svg class="chevron-icon" viewBox="0 0 24 24"><path d="M8.59 16.59L13.17 12L8.59 7.41L10 6L16 12L10 18L8.59 16.59Z"/></svg>
+                    </summary>
+                    <div class="details-content">
+                        <ul>
+                            <li><strong>سياسة وإجراءات التدريب والتطوير</strong> - يحدد آليات تخطيط وتنفيذ وتقييم البرامج التدريبية لتطوير مهارات الموظفين.</li>
+                        </ul>
+                    </div>
+                </details>
+                
+                <!-- الباب الخامس عشر -->
+                <details class="card">
+                    <summary>
+                        <div class="summary-content">
+                            <div class="summary-icon"><svg viewBox="0 0 24 24"><path d="M3 13h2v-2H3v2zm0 4h2v-2H3v2zm0-8h2V7H3v2zm4 4h14v-2H7v2zm0 4h14v-2H7v2zM7 7v2h14V7H7z"/></svg></div>
+                             <div class="summary-text">
+                                <h3>الباب الخامس عشر: أحكام ختامية</h3>
+                                <p>بنود نهائية لتطبيق ومراجعة الدليل</p>
+                            </div>
+                        </div>
+                        <svg class="chevron-icon" viewBox="0 0 24 24"><path d="M8.59 16.59L13.17 12L8.59 7.41L10 6L16 12L10 18L8.59 16.59Z"/></svg>
+                    </summary>
+                    <div class="details-content">
+                        <ul>
+                            <li>أحكام عامة تتعلق بتفسير وتطبيق ومراجعة هذا الدليل لضمان استمراريته وفعاليته.</li>
+                        </ul>
+                    </div>
+                </details>
+
+                <!-- الباب السادس عشر -->
+                <details class="card">
+                    <summary>
+                        <div class="summary-content">
+                            <div class="summary-icon"><svg viewBox="0 0 24 24"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></svg></div>
+                             <div class="summary-text">
+                                <h3>الباب السادس عشر: نماذج العمل</h3>
+                                <p>النماذج الرسمية لإجراءات الموارد البشرية</p>
+                            </div>
+                        </div>
+                        <svg class="chevron-icon" viewBox="0 0 24 24"><path d="M8.59 16.59L13.17 12L8.59 7.41L10 6L16 12L10 18L8.59 16.59Z"/></svg>
+                    </summary>
+                    <div class="details-content">
+                        <ul>
+                            <li>يحتوي هذا الباب على جميع النماذج الرسمية المستخدمة في تطبيق إجراءات وسياسات الموارد البشرية المذكورة في هذا الدليل.</li>
+                        </ul>
+                    </div>
+                </details>
+
+            </section>
+        </main>
+        <footer class="footer">
+            <p>&copy; 2025 هيئة الصحة والتعليم الطبي. جميع الحقوق محفوظة.</p>
+        </footer>
+    </div>
+
+</body>
+</html>
